@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GGRD · ვაკანსიების მართვა</title>
+<link rel="icon" href="logo-sm.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120c0d);--ink:light-dark(#151214,#f4efef);--soft:light-dark(#5b5357,#bcb2b4);--red:#c8102e;--red2:light-dark(#a00d25,#e2394f);--blue:#1f5fd6;--card:light-dark(#f6f1f1,#1d1416);--line:light-dark(#e6dcdc,#33262a);--ok:#1c8a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian",system-ui,sans-serif}
+header{background:var(--red);color:#fff}
+header .in{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px);min-height:64px;display:flex;align-items:center;gap:12px}
+header img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+header b{font-weight:900;font-size:18px}
+header a{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:8px}
+header a:hover{background:rgba(255,255,255,.16)}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(26px,4vw,36px);font-weight:900;margin:0 0 6px;line-height:1.1}
+h2{font-size:22px;font-weight:900;margin:0 0 14px}
+.sub{color:var(--soft);margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+label span{font-weight:400;color:var(--soft);font-size:13px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr);gap:14px}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;align-items:center;gap:10px;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:inherit;font-weight:800;border:0;cursor:pointer;background:var(--red);color:#fff;justify-self:start}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.msg{margin:0;font-weight:700;min-height:1.6em}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--red2)}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:12px}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.item.closed{opacity:.6}
+.item h3{margin:0;font-size:17px;line-height:1.3}
+.item .m{font-size:13px;color:var(--soft)}
+.item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:var(--ok)}
+.badge.off{background:#7a7074}
+.login{max-width:420px}
+.hidden{display:none!important}
+.empty{color:var(--soft);text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="logo-sm.jpg" alt="" width="38" height="38"><b>GGRD · ადმინისტრაცია</b><a href="/#jobs">საიტზე დაბრუნება →</a></div></header>
+<main>
+  <section id="loginBox" class="login">
+    <h1>ვაკანსიების მართვა</h1>
+    <p class="sub">ეს გვერდი მხოლოდ ხელმძღვანელობისთვისაა. შეიყვანე ადმინის პაროლი.</p>
+    <form class="card" id="loginForm">
+      <label>პაროლი<input type="password" name="pw" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">შესვლა</button>
+      <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="panel" class="hidden">
+    <h1>ვაკანსიების მართვა</h1>
+    <p class="sub">გამოაცხადე ახალი ვაკანსია: ის მაშინვე გამოჩნდება საიტზე „ვაკანსიები“ განყოფილებაში. განაცხადები Discord არხზე მოვა.</p>
+    <div class="layout">
+      <div class="card">
+        <h2>ახალი ვაკანსია</h2>
+        <form id="addForm" novalidate>
+          <label>დასახელება <span>მაგალითად: საპატრულო ოფიცერი</span><input name="title" maxlength="80" required></label>
+          <div class="row">
+            <label>დეპარტამენტი
+              <select name="dept">
+                <option value="police">საპატრულო პოლიცია</option>
+                <option value="crim">კრიმინალური პოლიცია</option>
+                <option value="gi">გენერალური ინსპექცია</option>
+                <option value="fire">სახანძრო-სამაშველო</option>
+                <option value="ems">სასწრაფო დახმარება</option>
+                <option value="dot">გზების დეპარტამენტი</option>
+                <option value="admin">ადმინისტრაცია</option>
+                <option value="other">სხვა</option>
+              </select>
+            </label>
+            <label>ადგილები <span>0 = შეუზღუდავი</span><input name="slots" type="number" min="0" max="999" value="0"></label>
+            <label>ვადა <span>არასავალდებულო</span><input name="deadline" type="date"></label>
+          </div>
+          <label>აღწერა <span>რას აკეთებს ამ თანამდებობაზე</span><textarea name="description" maxlength="1200" required></textarea></label>
+          <label>მოთხოვნები <span>თითო მოთხოვნა ახალ ხაზზე</span><textarea name="requirements" maxlength="1200" placeholder="აქტიურობა კვირაში 3 დღე&#10;მიკროფონი&#10;წესების ცოდნა"></textarea></label>
+          <label class="check"><input type="checkbox" name="announce" checked> Discord-ზეც გამოცხადდეს</label>
+          <button class="btn" type="submit">გამოცხადება</button>
+          <p class="msg" id="addMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>ყველა ვაკანსია</h2>
+        <div class="list" id="list"><p class="empty">იტვირთება...</p></div>
+        <p class="msg" id="listMsg" role="status" aria-live="polite"></p>
+        <button class="btn ghost small" type="button" id="logout">გამოსვლა</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const DEPT = {police:'საპატრულო პოლიცია',crim:'კრიმინალური პოლიცია',gi:'გენერალური ინსპექცია',fire:'სახანძრო-სამაშველო',ems:'სასწრაფო დახმარება',dot:'გზების დეპარტამენტი',admin:'ადმინისტრაცია',other:'სხვა'};
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  let pw = '';
+  try { pw = sessionStorage.getItem('ggrd_admin') || ''; } catch(_){}
+
+  function setMsg(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  async function api(payload){
+    const r = await fetch('/api/vacancies', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({password: pw}, payload))});
+    const j = await r.json().catch(()=>({}));
+    if(r.status === 401) throw {kind:'auth'};
+    if(r.status === 503) throw {kind:'store'};
+    if(!r.ok || !j.ok) throw {kind:'other', error: j.error};
+    return j;
+  }
+  function errText(e){
+    if(e && e.kind === 'auth') return 'პაროლი არასწორია.';
+    if(e && e.kind === 'store') return 'მონაცემთა ბაზა (Upstash Redis) ჯერ არ არის მიერთებული Vercel-ში.';
+    if(e && e.error === 'ADMIN_PASSWORD is not set') return 'Vercel-ში ADMIN_PASSWORD ჯერ არ არის დაყენებული.';
+    if(e && e.error === 'title or description too short') return 'დასახელება (3+) და აღწერა (10+ სიმბოლო) შეავსე.';
+    return 'რაღაც ვერ მოხერხდა. სცადე თავიდან.';
+  }
+
+  function renderList(list){
+    const box = $('list');
+    if(!list.length){ box.innerHTML = '<p class="empty">ჯერ ვაკანსია არ გამოგიცხადებია.</p>'; return; }
+    box.innerHTML = list.map(v=>`<div class="item${v.open?'':' closed'}">
+      <div><span class="badge${v.open?'':' off'}">${v.open?'ღიაა':'დახურულია'}</span></div>
+      <h3>${esc(v.title)}</h3>
+      <div class="m">${esc(DEPT[v.dept]||'სხვა')} · ადგილები: ${v.slots?esc(v.slots):'შეუზღუდავი'}${v.deadline?' · ვადა: '+esc(v.deadline):''}</div>
+      <div class="acts">
+        <button class="btn ghost small" type="button" data-act="toggle" data-id="${esc(v.id)}">${v.open?'დახურვა':'ხელახლა გახსნა'}</button>
+        <button class="btn ghost small" type="button" data-act="delete" data-id="${esc(v.id)}">წაშლა</button>
+      </div>
+    </div>`).join('');
+  }
+
+  async function refresh(){
+    const j = await api({action:'list'});
+    renderList(j.vacancies || []);
+  }
+
+  function showPanel(){ $('loginBox').classList.add('hidden'); $('panel').classList.remove('hidden'); }
+  function showLogin(){ $('panel').classList.add('hidden'); $('loginBox').classList.remove('hidden'); }
+
+  $('loginForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    pw = e.target.pw.value;
+    setMsg($('loginMsg'), 'მოწმდება...');
+    try{
+      await refresh();
+      try { sessionStorage.setItem('ggrd_admin', pw); } catch(_){}
+      setMsg($('loginMsg'), '');
+      showPanel();
+    }catch(err){ setMsg($('loginMsg'), errText(err), 'err'); }
+  });
+
+  $('logout').addEventListener('click', ()=>{
+    pw = ''; try { sessionStorage.removeItem('ggrd_admin'); } catch(_){}
+    $('loginForm').reset(); showLogin();
+  });
+
+  $('addForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const f = e.target, d = Object.fromEntries(new FormData(f));
+    d.announce = f.announce.checked;
+    if((d.title||'').trim().length < 3 || (d.description||'').trim().length < 10){ setMsg($('addMsg'), 'დასახელება (3+) და აღწერა (10+ სიმბოლო) შეავსე.', 'err'); return; }
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    setMsg($('addMsg'), 'ქვეყნდება...');
+    try{
+      const j = await api(Object.assign({action:'add'}, d));
+      setMsg($('addMsg'), d.announce ? (j.announced ? 'გამოცხადდა საიტზე და Discord-ზე!' : 'გამოცხადდა საიტზე. Discord-ზე ვერ გაიგზავნა.') : 'გამოცხადდა საიტზე!', 'ok');
+      f.reset(); f.announce.checked = true;
+      await refresh();
+    }catch(err){
+      if(err && err.kind === 'auth'){ showLogin(); setMsg($('loginMsg'), 'შედი ხელახლა.', 'err'); }
+      else setMsg($('addMsg'), errText(err), 'err');
+    }
+    btn.disabled = false;
+  });
+
+  const pending = {};
+  $('list').addEventListener('click', async e=>{
+    const b = e.target.closest('button[data-act]'); if(!b) return;
+    const id = b.dataset.id, act = b.dataset.act;
+    if(act === 'delete' && !pending[id]){
+      pending[id] = true; b.textContent = 'დარწმუნებული ხარ? დააჭირე კიდევ ერთხელ';
+      setTimeout(()=>{ if(pending[id]){ delete pending[id]; b.textContent = 'წაშლა'; } }, 4000);
+      return;
+    }
+    delete pending[id];
+    b.disabled = true;
+    try{
+      const j = await api({action: act, id});
+      renderList(j.vacancies || []);
+      setMsg($('listMsg'), act === 'delete' ? 'წაიშალა.' : 'განახლდა.', 'ok');
+    }catch(err){ setMsg($('listMsg'), errText(err), 'err'); b.disabled = false; }
+  });
+
+  if(pw){ refresh().then(showPanel).catch(()=>{ pw = ''; showLogin(); }); }
+})();
+</script>
+</body>
+</html>

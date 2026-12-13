@@ -50,6 +50,7 @@ nav .btn{min-height:42px;padding:0 16px;background:#fff;color:var(--red);margin-
       <a href="#about">სერვერის შესახებ</a>
       <a href="#teams">დეპარტამენტები</a>
       <a href="#gallery">გალერეა</a>
+      <a href="#jobs">ვაკანსიები</a>
       <a href="#join">როგორ შევიდე</a>
       <a href="#rules">წესები</a>
       <a href="#faq">კითხვები</a>
@@ -245,6 +246,149 @@ dialog.lb p{color:#fff;text-align:center;margin:12px 0 0;font-weight:700}
   lb.querySelector('.next').addEventListener('click', ()=>show(cur+1));
   lb.addEventListener('click', e=>{ if(e.target === lb) lb.close(); });
   document.addEventListener('keydown', e=>{ if(!lb.open) return; if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
+})();
+</script>
+
+<style>
+.jobs{background:var(--card)}
+.jobs .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.jobs .head .lead{margin:0}
+.jobs .count{font-weight:800;color:var(--red2)}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.job{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.job .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--c,#5b5357)}
+.chip.soft{background:transparent;color:var(--soft);border:1px solid var(--line)}
+.job h3{font-size:21px;margin:0}
+.job p{margin:0;color:var(--soft);white-space:pre-line}
+.job ul{margin:0;padding-left:20px;color:var(--soft)}
+.job ul li{margin:2px 0}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.job .meta b{color:var(--ink)}
+.job .btn{background:var(--red);color:#fff;justify-content:center}
+.jempty{background:var(--bg);border:1px dashed var(--line);border-radius:20px;padding:32px;text-align:center;color:var(--soft)}
+.jempty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+dialog.apply{border:0;border-radius:22px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.apply::backdrop{background:rgba(8,4,5,.7)}
+dialog.apply .askform{border:0;border-radius:0;background:transparent}
+dialog.apply .dh{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:22px 24px 0}
+dialog.apply .dh small{color:var(--soft);font-weight:600}
+dialog.apply .dh h3{margin:2px 0 0;font-size:22px}
+dialog.apply .x{border:0;background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+</style>
+<section class="band jobs" id="jobs">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>ვაკანსიები</h2>
+        <p class="lead">ღია თანამდებობები ჩვენს დეპარტამენტებში. აირჩიე შენთვის სასურველი და გამოგზავნე განაცხადი. ხელმძღვანელობა Discord-ზე დაგიკავშირდება.</p>
+      </div>
+      <span class="count" id="jobCount"></span>
+    </div>
+    <div class="jgrid" id="jobGrid"><div class="jempty">იტვირთება...</div></div>
+  </div>
+  <dialog class="apply" id="applyDlg" aria-labelledby="applyTitle">
+    <div class="dh">
+      <div><small id="applyDept"></small><h3 id="applyTitle"></h3></div>
+      <button class="x" type="button" aria-label="დახურვა">×</button>
+    </div>
+    <form class="askform" id="applyForm" novalidate>
+      <label>Roblox-ის სახელი
+        <input name="roblox" maxlength="40" required autocomplete="nickname">
+      </label>
+      <label>Discord <span>რომ დაგიკავშირდეთ</span>
+        <input name="discord" maxlength="60" required placeholder="მაგალითად: daizy">
+      </label>
+      <label>რატომ გინდა ეს თანამდებობა? <span>გამოცდილება, აქტიურობა, რა შეგიძლია</span>
+        <textarea name="about" maxlength="1500" required></textarea>
+      </label>
+      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">განაცხადის გაგზავნა</button>
+      <p class="askmsg" id="applyMsg" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+</section>
+<script>
+// ვაკანსიები: იტვირთება /api/vacancies-დან; ახალს ამატებ admin.html-იდან
+(function(){
+  const DEPT = {
+    police:['საპატრულო პოლიცია','#1f5fd6'], crim:['კრიმინალური პოლიცია','#22283a'], gi:['გენერალური ინსპექცია','#5b2a86'],
+    fire:['სახანძრო-სამაშველო','#c8102e'], ems:['სასწრაფო დახმარება','#b3261e'], dot:['გზების დეპარტამენტი','#e8790f'],
+    admin:['ადმინისტრაცია','#151214'], other:['სხვა','#5b5357']
+  };
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const grid = document.getElementById('jobGrid'), count = document.getElementById('jobCount');
+  const dlg = document.getElementById('applyDlg'), form = document.getElementById('applyForm'), msg = document.getElementById('applyMsg');
+  let jobs = [], current = null;
+  const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m ? `${+m[3]}.${m[2]}.${m[1]}` : ''; };
+
+  function render(){
+    count.textContent = jobs.length ? `ღიაა: ${jobs.length}` : '';
+    if(!jobs.length){
+      grid.innerHTML = '<div class="jempty"><b>ამჟამად ღია ვაკანსია არ არის</b>ახალი ვაკანსიები აქ და ჩვენს Discord-ზე გამოცხადდება.</div>';
+      return;
+    }
+    grid.innerHTML = jobs.map((j,i)=>{
+      const d = DEPT[j.dept] || DEPT.other;
+      const req = (j.requirements||'').split('\n').map(s=>s.replace(/^[-•*]\s*/,'').trim()).filter(Boolean);
+      const dl = fmtDate(j.deadline);
+      return `<article class="job">
+        <div class="top"><span class="chip" style="--c:${d[1]}">${esc(d[0])}</span>${dl?`<span class="chip soft">ვადა: ${esc(dl)}</span>`:''}</div>
+        <h3>${esc(j.title)}</h3>
+        <p>${esc(j.description)}</p>
+        ${req.length?`<ul>${req.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
+        <div class="meta"><span>ადგილები: <b>${j.slots ? esc(j.slots) : 'შეუზღუდავი'}</b></span></div>
+        <button class="btn" type="button" data-i="${i}">განაცხადის გაგზავნა</button>
+      </article>`;
+    }).join('');
+  }
+
+  async function load(){
+    try{
+      const r = await fetch('/api/vacancies', {cache:'no-store'});
+      const j = await r.json();
+      if(!r.ok || !j.ok) throw 0;
+      jobs = j.vacancies || [];
+      render();
+    }catch(_){
+      grid.innerHTML = '<div class="jempty"><b>ვაკანსიები ვერ ჩაიტვირთა</b>სცადე მოგვიანებით ან ნახე ჩვენი Discord.</div>';
+    }
+  }
+
+  grid.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-i]'); if(!b) return;
+    current = jobs[+b.dataset.i]; if(!current) return;
+    document.getElementById('applyTitle').textContent = current.title;
+    document.getElementById('applyDept').textContent = (DEPT[current.dept]||DEPT.other)[0];
+    msg.textContent = ''; msg.className = 'askmsg';
+    form.querySelector('button[type=submit]').disabled = false;
+    dlg.showModal();
+    form.roblox.focus();
+  });
+  dlg.querySelector('.x').addEventListener('click', ()=>dlg.close());
+  dlg.addEventListener('click', e=>{ if(e.target === dlg) dlg.close(); });
+
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    msg.className = 'askmsg';
+    if((d.roblox||'').trim().length < 2){ msg.textContent = 'ჩაწერე Roblox-ის სახელი.'; msg.classList.add('err'); form.roblox.focus(); return; }
+    if((d.discord||'').trim().length < 2){ msg.textContent = 'ჩაწერე Discord-ის სახელი.'; msg.classList.add('err'); form.discord.focus(); return; }
+    if((d.about||'').trim().length < 20){ msg.textContent = 'მოგვიყევი ცოტა მეტი (მინიმუმ 20 სიმბოლო).'; msg.classList.add('err'); form.about.focus(); return; }
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; msg.textContent = 'იგზავნება...';
+    try{
+      d.vacancyId = current && current.id;
+      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d)});
+      const j = await r.json().catch(()=>({}));
+      if(r.ok && j.ok){ msg.textContent = 'განაცხადი გაიგზავნა! ხელმძღვანელობა Discord-ზე დაგიკავშირდება.'; msg.classList.add('ok'); form.reset(); return; }
+      if(r.status === 404){ msg.textContent = 'ეს ვაკანსია უკვე დაიხურა.'; msg.classList.add('err'); load(); return; }
+      throw 0;
+    }catch(_){ msg.textContent = 'ვერ გაიგზავნა. სცადე მოგვიანებით ან მოგვწერე Discord-ზე.'; msg.classList.add('err'); }
+    btn.disabled = false;
+  });
+  form.addEventListener('input', ()=>{ if(msg.classList.contains('err')){ msg.textContent=''; msg.className='askmsg'; } });
+
+  load();
 })();
 </script>
 
