@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgian Game RolePlay</title>
+<meta name="claude:search" content="Website for Georgian Game RolePlay, a Georgian-language private server for the Roblox game Emergency Response: Liberty County, server code GGRD. Visitors read about the server, open each department to see its leadership, search staff by position or name, and learn how to join with the code, the roleplay rules and FAQ. Red and white design with the server's round winter logo in the header, like a gaming community landing page.">
+<link rel="icon" href="logo-sm.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120c0d);--ink:light-dark(#151214,#f4efef);--soft:light-dark(#5b5357,#bcb2b4);--red:#c8102e;--red2:light-dark(#a00d25,#e2394f);--blue:#1f5fd6;--card:light-dark(#f6f1f1,#1d1416);--line:light-dark(#e6dcdc,#33262a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:900}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:65ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;border:0;font-family:inherit;font-size:16px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;padding:0 max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;font-size:18px;flex:none}
+.logo img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+@media(max-width:820px){.links{display:none}}
+nav .btn{min-height:42px;padding:0 16px;background:#fff;color:var(--red);margin-left:auto}
+@media(min-width:821px){nav .btn{margin-left:8px}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Georgian Game RolePlay">
+      <img src="logo-sm.jpg" alt="" width="40" height="40">
+      GGRD
+    </a>
+    <div class="links">
+      <a href="#about">სერვერის შესახებ</a>
+      <a href="#teams">დეპარტამენტები</a>
+      <a href="#join">როგორ შევიდე</a>
+      <a href="#rules">წესები</a>
+      <a href="#faq">კითხვები</a>
+    </div>
+    <a class="btn discord" href="#community">Discord</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--red);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;margin-bottom:.25em}
+.hero p{font-size:18px;max-width:46ch;opacity:.95;margin:0 0 26px}
+.code{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 14px 14px 22px;max-width:420px;box-shadow:0 14px 30px rgba(60,0,10,.35)}
+.code small{display:block;color:#6b6266;font-size:13px;font-weight:600}
+.code b{font-size:clamp(34px,5vw,44px);letter-spacing:.06em;font-weight:900;color:#151214;line-height:1}
+.code button{margin-left:auto;background:var(--red);color:#fff}
+.code button.done{background:#1c8a4a}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 clamp(28px,4vw,56px)}
+.cta .ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.art{margin:0 0 clamp(28px,4vw,56px);justify-self:center;width:min(100%,520px)}
+.art img{display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.9),0 24px 50px rgba(40,0,8,.5)}
+.hero .wrap{align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(100%,380px);order:-1;margin-bottom:8px}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Georgian Game RolePlay</h1>
+      <p>ქართული კერძო სერვერი Roblox-ის თამაშში Emergency Response: Liberty County. სერიოზული როლური თამაში ქართულ ენაზე: პოლიცია, სახანძრო, სასწრაფო და ქალაქის ცხოვრება ერთ სერვერზე.</p>
+      <div class="code">
+        <div><small>სერვერის კოდი</small><b id="code">GGRD</b></div>
+        <button class="btn" id="copy" type="button">კოპირება</button>
+      </div>
+      <div class="cta">
+        <a class="btn" style="background:#fff;color:var(--red)" href="#join">როგორ შევიდე</a>
+        <a class="btn ghost" href="#rules">წესები</a>
+      </div>
+    </div>
+    <figure class="art">
+      <img src="logo.jpg" alt="Georgian Game RolePlay-ის ლოგო: GGR საქართველოს რუკაზე, ზამთრის თბილისის ფონზე" width="720" height="720">
+    </figure>
+  </div>
+</header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;gap:12px}
+.fact{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;background:var(--card);border-radius:14px}
+.fact svg{width:44px;height:44px}
+.fact h3{font-size:18px;margin:2px 0 4px}
+.fact p{margin:0;color:var(--soft)}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>რა არის ER:LC და რას გთავაზობთ ჩვენ</h2>
+      <p class="lead">Emergency Response: Liberty County (ER:LC) არის Roblox-ის უფასო ქალაქის როლური თამაში, რომელსაც Police Roleplay Community ქმნის. მოქმედება ხდება გამოგონილ Liberty County-ში: შეგიძლია იყო პოლიციელი, შერიფი, მეხანძრე, მედიკოსი, გზების მუშაკი, ჩვეულებრივი მოქალაქე ან კრიმინალი.</p>
+      <p class="lead">საჯარო სერვერებზე ხშირად ქაოსია. კერძო სერვერზე კი საკუთარი წესები, ადმინისტრაცია და ორგანიზებული როლური თამაში მოქმედებს. Georgian Game RolePlay სწორედ ასეთი სერვერია, ოღონდ ქართველებისთვის: ქართული ენა, ქართული სტილის სამსახურები და თანამოაზრე მოთამაშეები.</p>
+    </div>
+    <div class="facts">
+      <div class="fact">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#c8102e"/><path d="M12 14h20v12H22l-6 5v-5h-4z" fill="#fff"/></svg>
+        <div><h3>ქართულ ენაზე</h3><p>რაციით საუბარი, ჩატი და სცენარები ქართულად. უცხოელ სერვერებზე ენის ბარიერი აღარ შეგაწუხებს.</p></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#1f5fd6"/><path d="M22 10l10 4v7c0 6-4.3 10.5-10 13-5.7-2.5-10-7-10-13v-7z" fill="#fff"/></svg>
+        <div><h3>სერიოზული როლური თამაში</h3><p>მკაფიო წესები და აქტიური ადმინისტრაცია, რომ ყველა სცენა რეალისტური და სამართლიანი იყოს.</p></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#151214"/><circle cx="17" cy="18" r="5" fill="#fff"/><circle cx="28" cy="18" r="5" fill="#fff"/><path d="M8 33c1-6 5-9 9-9s8 3 9 9zm12 0c1-6 4.5-9 8-9 4 0 8 3 9 9z" fill="#fff"/></svg>
+        <div><h3>საზოგადოება</h3><p>Discord-ზე როლები, განაცხადები დეპარტამენტებში, სიახლეები და ღონისძიებები ერთ ადგილას.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.teams{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.team{background:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.team svg{width:56px;height:56px;margin-bottom:8px}
+.team h3{font-size:20px;margin:0}
+.team p{margin:0;color:var(--soft)}
+.team .en{font-size:13px;font-weight:600;color:var(--red2)}
+.team{cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}
+.team:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(80,0,15,.14)}
+.team:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.lead-line{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:var(--ink);display:flex;gap:8px;align-items:center}
+.lead-line i{font-style:normal;color:var(--soft);font-weight:400}
+.more{font-size:14px;font-weight:800;color:var(--red2);padding-top:6px}
+.search{margin-top:24px;max-width:560px;position:relative}
+.search input{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 18px 0 48px}
+.search input:focus{outline:none;border-color:var(--red)}
+.search svg{position:absolute;left:16px;top:16px;width:20px;height:20px}
+.hits{display:grid;gap:10px;margin-top:12px}
+.hit{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%;animation:pop .18s ease-out}
+.hit:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.av{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}
+.hit b{display:block;font-size:17px}.hit span{color:var(--soft);font-size:14px}
+.hit em{font-style:normal;font-size:13px;font-weight:800;color:var(--red2)}
+.empty{color:var(--soft);font-size:15px;padding:6px 2px}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.ov{position:fixed;inset:0;background:rgba(20,6,10,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--bg);color:var(--ink);border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.4);animation:pop .2s ease-out}
+.mhead{display:flex;gap:14px;align-items:center;padding:22px 22px 0}
+.mhead svg{width:56px;height:56px;flex:none}
+.mhead h3{font-size:24px;margin:0}
+.mhead small{color:var(--red2);font-weight:700}
+.mbody{padding:14px 22px 22px}
+.mbody p{color:var(--soft);margin:0 0 16px}
+.person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px}
+.person .av{width:64px;height:64px;font-size:26px}
+.person b{font-size:20px;display:block}
+.rank{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.person span{color:var(--soft);font-size:14px;display:block}
+.close{position:sticky;float:right;top:10px;margin:10px 10px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+.close:focus-visible{outline:3px solid var(--blue)}
+</style>
+<section class="band teams" id="teams">
+  <div class="wrap">
+    <h2>აირჩიე შენი გზა</h2>
+    <p class="lead">ყველა სამსახურს თავისი დავალება და წესები აქვს. დეპარტამენტებში შესვლა Discord-ზე განაცხადით ხდება. მოქალაქედ თამაში ყველას შეუძლია.</p>
+    <div class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="მოძებნე თანამდებობა, წოდება ან სახელი" autocomplete="off" aria-label="ხელმძღვანელობის ძებნა">
+      <div class="hits" id="hits" aria-live="polite"></div>
+    </div>
+    <div class="grid" id="teamGrid"></div>
+    <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal" id="modal"></div></div>
+  </div>
+</section>
+
+<style>
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:820px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+ol.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+ol.steps h3{font-size:18px;margin:10px 0 4px}
+ol.steps p{margin:0;color:var(--soft)}
+.big{background:var(--red);color:#fff;border-radius:22px;padding:clamp(24px,4vw,40px);text-align:center}
+.big small{font-size:15px;opacity:.9;font-weight:600}
+.big b{display:block;font-size:clamp(64px,12vw,120px);font-weight:900;letter-spacing:.08em;line-height:1.05;margin:6px 0 10px}
+.big p{margin:0 0 18px;opacity:.92}
+.big button{background:#fff;color:var(--red)}
+.big button.done{background:#1c8a4a;color:#fff}
+</style>
+<section class="band join" id="join">
+  <div class="wrap">
+    <div>
+      <h2>როგორ შევიდე სერვერზე</h2>
+      <ol class="steps">
+        <li><div><h3>გაუშვი ER:LC</h3><p>გახსენი Roblox და ჩართე თამაში Emergency Response: Liberty County. თამაში უფასოა.</p></div></li>
+        <li><div><h3>გახსენი სერვერების მენიუ</h3><p>მთავარ მენიუში შედი კერძო სერვერების განყოფილებაში, სადაც სერვერზე კოდით შესვლაა.</p></div></li>
+        <li><div><h3>შეიყვანე კოდი GGRD</h3><p>ჩაწერე დიდი ასოებით, დააჭირე შესვლას და მოხვდები Georgian Game RolePlay-ზე.</p></div></li>
+        <li><div><h3>შემოგვიერთდი Discord-ზე</h3><p>იქ წაიკითხავ სრულ წესებს, აიღებ როლს და გააკეთებ განაცხადს სასურველ დეპარტამენტში.</p></div></li>
+      </ol>
+    </div>
+    <div class="big">
+      <small>სერვერის კოდი</small>
+      <b>GGRD</b>
+      <p>ჩაწერე დიდი ასოებით</p>
+      <button class="btn" id="copy2" type="button">კოდის კოპირება</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.rules{background:#151214;color:#f4efef}
+.rules .lead{color:#c9bfc1}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;margin-top:28px;background:#2c2226;border-radius:18px;overflow:hidden}
+.rule{background:#1c1618;padding:22px}
+.rule h3{font-size:18px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.rule h3 span{color:#ff5a6e;font-size:14px;font-weight:800;flex:none}
+.rule p{margin:0;color:#c9bfc1}
+.note{margin-top:18px;font-size:14px;color:#a99ea1}
+</style>
+<section class="band rules" id="rules">
+  <div class="wrap">
+    <h2>ძირითადი წესები</h2>
+    <p class="lead">წესები ყველასთვის ერთნაირია, დეპარტამენტის წევრისთვისაც და ახალი მოთამაშისთვისაც. წესის დარღვევისთვის მოსალოდნელია გაფრთხილება, სერვერიდან გაგდება ან ბანი, ადმინისტრაციის გადაწყვეტილებით.</p>
+    <div class="rgrid" id="ruleGrid"></div>
+    <p class="note">აქ მოცემულია მოკლე ვერსია. სრული წესები და დეპარტამენტების შიდა წესდება Discord-ზეა.</p>
+  </div>
+</section>
+
+<style>
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:800;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;color:var(--red2);font-weight:400}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+details p{margin:0 0 18px;color:var(--soft);max-width:70ch}
+.faqwrap{max-width:860px}
+</style>
+<section class="band" id="faq">
+  <div class="wrap faqwrap">
+    <h2>ხშირად დასმული კითხვები</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<style>
+.community{background:var(--red);color:#fff;text-align:center}
+.community h2{margin-bottom:.3em}
+.community p{max-width:56ch;margin:0 auto 24px;opacity:.95;font-size:17px}
+.community .btn{background:#fff;color:var(--red)}
+.community small{display:block;margin-top:14px;opacity:.85;font-size:14px}
+</style>
+<section class="band community" id="community">
+  <div class="wrap">
+    <h2>შემოგვიერთდი</h2>
+    <p>სერვერზე სათამაშოდ კოდი GGRD საკმარისია. როლებს, განაცხადებს, სიახლეებს და ღონისძიებებს კი Discord-ზე გამოვაცხადებთ.</p>
+    <a class="btn" id="discordBtn" href="#community">Discord-ზე გადასვლა</a>
+    <small id="discordNote">Discord-ის ბმული მალე დაემატება</small>
+  </div>
+</section>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{color:var(--ink)}
+.fl{display:flex;align-items:center;gap:10px}.fl img{width:32px;height:32px;border-radius:50%}
+</style>
+<footer>
+  <div class="wrap">
+    <span class="fl"><img src="logo-sm.jpg" alt="" width="32" height="32"><span><b>Georgian Game RolePlay</b> · კოდი GGRD</span></span>
+    <span>სათემო სერვერი. არ არის დაკავშირებული Roblox-თან ან Police Roleplay Community-სთან.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const DISCORD = "https://discord.gg/QBfd9PJdv"; // ჩაწერე აქ Discord-ის მოსაწვევი ბმული, მაგ. https://discord.gg/...
+  const ic = {
+    police:'<svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#1f5fd6"/><path d="M28 11l14 5v10c0 9-6 15.5-14 19-8-3.5-14-10-14-19V16z" fill="#fff"/><path d="M28 19l2.6 5.3 5.9.9-4.3 4.1 1 5.8L28 32.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="#1f5fd6"/></svg>',
+    crim:'<svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#22283a"/><circle cx="25" cy="25" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M31.5 31.5l9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>',
+    gi:'<svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#5b2a86"/><path d="M28 11l14 5v10c0 9-6 15.5-14 19-8-3.5-14-10-14-19V16z" fill="#fff"/><path d="M21 28l5 5 9-10" fill="none" stroke="#5b2a86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fire:'<svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#c8102e"/><path d="M29 10c2 7 10 10 10 20a11 11 0 0 1-22 0c0-5 3-8 5-10 0 4 2 6 4 6-1-6 1-11 3-16z" fill="#fff"/><path d="M28 30c2 2 5 3 5 7a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-2 0-4 1-5z" fill="#ffb3bd"/></svg>',
+    ems:'<svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#f4f1f1" stroke="#c8102e" stroke-width="3"/><path d="M23 13h10v10h10v10H33v10H23V33H13V23h10z" fill="#c8102e"/></svg>',
+    dot:'<svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#e8790f"/><path d="M28 12l13 30H15z" fill="#fff"/><path d="M21 32h14l-2-5H23zM24.5 24h7l-2-5h-3z" fill="#e8790f"/></svg>',
+    civ:'<svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#151214"/><circle cx="28" cy="21" r="7" fill="#fff"/><path d="M14 44c1.5-9 7-13 14-13s12.5 4 14 13z" fill="#fff"/></svg>'
+  };
+  const teams = [
+    ['police','საპატრულო პოლიცია','Patrol police','ქალაქში პატრულირება, საგზაო მოძრაობის კონტროლი, გამოძახებებზე რეაგირება და დამნაშავეების დაკავება.'],
+    ['crim','კრიმინალური პოლიცია','Criminal police','მძიმე დანაშაულების გამოძიება, ორგანიზებულ დანაშაულთან ბრძოლა, ორდერები და სპეცოპერაციები.'],
+    ['gi','გენერალური ინსპექცია','General inspection','სამართალდამცავების საქმიანობის კონტროლი, საჩივრების განხილვა და შიდა გამოძიებები.'],
+    ['fire','სახანძრო-სამაშველო','Fire department','ხანძრის ჩაქრობა, ავარიებზე გადარჩენა და საგანგებო სიტუაციებში დახმარება.'],
+    ['ems','სასწრაფო დახმარება','EMS','დაშავებულების მკურნალობა ადგილზე და საავადმყოფოში ტრანსპორტირება.'],
+    ['dot','გზების დეპარტამენტი','DOT','ევაკუატორი, გზის შეკეთება, ავარიის ადგილის გაწმენდა და მოძრაობის რეგულირება.'],
+    ['civ','მოქალაქე','Civilian','ჩვეულებრივი ცხოვრება: სამსახური, ბიზნესი, მანქანები. ან კრიმინალის გზა, თავისი შედეგებით.']
+  ];
+  // ხელმძღვანელობა: ახალი ადამიანის დასამატებლად დაამატე ერთი ხაზი
+  const staff = [
+    {dept:'police', pos:'საპატრულო დეპარტამენტის უფროსი', rank:'პოლკოვნიკი', name:'deizy'}
+  ];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const T = Object.fromEntries(teams.map(t=>[t[0],t]));
+  const av = n => esc(n.trim().charAt(0).toUpperCase());
+  document.getElementById('teamGrid').innerHTML = teams.map(t=>{
+    const head = staff.find(p=>p.dept===t[0]);
+    const line = head ? `<div class="lead-line"><i>უფროსი:</i> ${esc(head.rank)} ${esc(head.name)}</div>` : '';
+    return `<button class="team" type="button" data-d="${t[0]}">${ic[t[0]]}<span class="en">${t[2]}</span><h3>${t[1]}</h3><p>${t[3]}</p>${line}<span class="more">დეტალურად →</span></button>`;
+  }).join('');
+
+  const ov = document.getElementById('ov'), modal = document.getElementById('modal');
+  let lastFocus = null;
+  function openDept(d){
+    const t = T[d]; if(!t) return;
+    const people = staff.filter(p=>p.dept===d);
+    const list = people.length ? people.map(p=>`<div class="person"><div class="av">${av(p.name)}</div><div><span class="rank">${esc(p.rank)}</span><b>${esc(p.name)}</b><span>${esc(p.pos)}</span></div></div>`).join('<div style="height:10px"></div>')
+      : `<p style="margin:0">ხელმძღვანელობის ინფორმაცია მალე დაემატება.</p>`;
+    modal.innerHTML = `<button class="close" type="button" aria-label="დახურვა">×</button><div class="mhead">${ic[d]}<div><small>${t[2]}</small><h3 id="mTitle">${t[1]}</h3></div></div><div class="mbody"><p>${t[3]}</p><h4 style="margin:0 0 10px">ხელმძღვანელობა</h4>${list}</div>`;
+    lastFocus = document.activeElement;
+    ov.classList.add('on');
+    modal.querySelector('.close').focus();
+  }
+  function closeDept(){ ov.classList.remove('on'); if(lastFocus) lastFocus.focus(); }
+  document.getElementById('teamGrid').addEventListener('click', e=>{ const b=e.target.closest('.team'); if(b) openDept(b.dataset.d); });
+  ov.addEventListener('click', e=>{ if(e.target===ov || e.target.closest('.close')) closeDept(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && ov.classList.contains('on')) closeDept(); });
+
+  // ძებნა: ჩაწერ თანამდებობას, წოდებას ან სახელს და ამოვარდება ბარათი
+  const q = document.getElementById('q'), hits = document.getElementById('hits');
+  const norm = v => v.toLowerCase().replace(/\s+/g,' ').trim();
+  function search(){
+    const v = norm(q.value);
+    if(v.length < 2){ hits.innerHTML=''; return; }
+    const words = v.split(' ');
+    const found = staff.filter(p=>{
+      const hay = norm([p.pos,p.rank,p.name,T[p.dept][1],T[p.dept][2]].join(' '));
+      return words.every(w=>hay.includes(w));
+    });
+    hits.innerHTML = found.length ? found.map(p=>`<button class="hit" type="button" data-d="${p.dept}"><div class="av">${av(p.name)}</div><div><b>${esc(p.rank)} ${esc(p.name)}</b><span>${esc(p.pos)}</span></div><em>${esc(T[p.dept][1])}</em></button>`).join('')
+      : `<div class="empty">ვერაფერი მოიძებნა. სცადე სხვა სიტყვა, მაგალითად „უფროსი“ ან „საპატრულო“.</div>`;
+  }
+  q.addEventListener('input', search);
+  hits.addEventListener('click', e=>{ const b=e.target.closest('.hit'); if(b) openDept(b.dataset.d); });
+
+  const rules = [
+    ['RDM','უმიზეზო მკვლელობა აკრძალულია','მოთამაშეზე თავდასხმა მხოლოდ როლური მიზეზით და სცენის ფარგლებში შეიძლება.'],
+    ['VDM','მანქანით გატანა აკრძალულია','მანქანა იარაღად არ გამოიყენება. მიზანმიმართული დაჯახება დარღვევაა.'],
+    ['FailRP','არარეალური თამაში','მოიქეცი ისე, როგორც ნამდვილ ცხოვრებაში: არავითარი შეუძლებელი ტრიუკები და როლიდან უაზრო გასვლა.'],
+    ['NLR','ახალი სიცოცხლის წესი','სიკვდილის შემდეგ წინა სცენა გავიწყდება და იმავე ადგილას გარკვეული დროით აღარ ბრუნდები.'],
+    ['Fear RP','შიში სიცოცხლისთვის','იარაღით დამიზნებისას იმოქმედე რეალისტურად და ნუ რისკავ სიცოცხლეს უაზროდ.'],
+    ['Meta','მეტაგეიმინგი აკრძალულია','Discord-იდან ან სტრიმიდან გაგებული ინფორმაცია თამაშში არ გამოიყენება.'],
+    ['Power','ძალის თავსმოხვევა აკრძალულია','სხვას შედეგს ძალით არ ახვევ თავს. ყველას უნდა ჰქონდეს რეაგირების შანსი.'],
+    ['LEO','სამსახურის წესები','სამართალდამცავები იარაღს მხოლოდ საფრთხისას იყენებენ და მოქალაქეებს პატივისცემით ექცევიან.'],
+    ['Staff','პატივისცემა და ადმინისტრაცია','შეურაცხყოფა, დისკრიმინაცია, ჩითები და ექსპლოიტები აკრძალულია. ადმინისტრაციის მითითება სავალდებულოა.']
+  ];
+  document.getElementById('ruleGrid').innerHTML = rules.map(r=>`<div class="rule"><h3><span>${r[0]}</span>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
+
+  const faq = [
+    ['სერვერზე შესვლა ფასიანია?','არა. ER:LC უფასო თამაშია, სერვერზე კი კოდით GGRD უფასოდ შეხვალ.'],
+    ['რა ენაზე თამაშობთ?','ძირითადი ენა ქართულია: ჩატი, რაცია და სცენარები. თამაშის ინტერფეისი ინგლისურად რჩება.'],
+    ['როგორ შევიდე პოლიციაში ან სხვა დეპარტამენტში?','Discord-ზე შეავსე განაცხადი სასურველ დეპარტამენტში. მიღების შემდეგ გაივლი ტრენინგს და მიიღებ როლს.'],
+    ['კოდი არ მუშაობს, რა ვქნა?','შეამოწმე, რომ კოდი დიდი ასოებით ჩაწერე: GGRD. თუ სერვერი სავსეა ან დახურულია, სცადე მოგვიანებით ან იკითხე Discord-ზე.'],
+    ['ტელეფონიდან შეიძლება თამაში?','ER:LC Roblox-ზეა, ამიტომ კომპიუტერიდან, ტელეფონიდან და კონსოლიდანაც ითამაშებ, სადაც Roblox და ეს თამაში მუშაობს.'],
+    ['ვინ წყვეტს დავებს და საჩივრებს?','სერვერის ადმინისტრაცია. საჩივარი ან დარღვევის შეტყობინება Discord-ზე, შესაბამის არხში გააგზავნე.']
+  ];
+  document.getElementById('faqList').innerHTML = faq.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+  // Discord link handling
+  const dBtns = [document.getElementById('discordBtn'), document.querySelector('nav .discord')];
+  if (DISCORD) {
+    dBtns.forEach(b=>{ b.href = DISCORD; b.target = '_blank'; b.rel = 'noopener'; });
+    document.getElementById('discordNote').textContent = DISCORD.replace(/^https?:\/\//,'');
+  }
+
+  // copy code
+  function copy(btn, label){
+    const done = ()=>{ btn.textContent = 'დაკოპირდა'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent = label; btn.classList.remove('done'); }, 1800); };
+    try {
+      navigator.clipboard.writeText('GGRD').then(done, ()=>{ btn.textContent = 'კოდი: GGRD'; });
+    } catch(e) { btn.textContent = 'კოდი: GGRD'; }
+  }
+  document.getElementById('copy').addEventListener('click', e=>copy(e.currentTarget,'კოპირება'));
+  document.getElementById('copy2').addEventListener('click', e=>copy(e.currentTarget,'კოდის კოპირება'));
+}
+</script>
+</body>
+</html>
