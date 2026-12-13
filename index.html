@@ -242,8 +242,8 @@ dialog.lb p{color:#fff;text-align:center;margin:12px 0 0;font-weight:700}
   const gal = document.getElementById('gal'), lb = document.getElementById('lb');
   const img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
   let cur = 0;
-  gal.innerHTML = photos.map((p,i)=>`<button type="button" data-i="${i}"><img src="${p[0]}" alt="${p[1]}" loading="lazy" width="1600" height="794"><figcaption>${p[1]}</figcaption></button>`).join('');
-  function show(i){ cur = (i + photos.length) % photos.length; img.src = photos[cur][0]; img.alt = photos[cur][1]; cap.textContent = photos[cur][1]; }
+  gal.innerHTML = photos.map((p,i)=>`<button type="button" data-i="${i}"><img src="${p[0]}" data-alt="${p[0].replace('.jpg','_1.jpg')}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}" alt="${p[1]}" loading="lazy" width="1600" height="794"><figcaption>${p[1]}</figcaption></button>`).join('');
+  function show(i){ cur = (i + photos.length) % photos.length; const t = gal.querySelectorAll('img')[cur]; img.src = t ? t.currentSrc || t.src : photos[cur][0]; img.alt = photos[cur][1]; cap.textContent = photos[cur][1]; }
   gal.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; show(+b.dataset.i); lb.showModal(); });
   lb.querySelector('.x').addEventListener('click', ()=>lb.close());
   lb.querySelector('.prev').addEventListener('click', ()=>show(cur-1));
