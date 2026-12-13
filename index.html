@@ -321,6 +321,66 @@ details p{margin:0 0 18px;color:var(--soft);max-width:70ch}
 .community .btn{background:#fff;color:var(--red)}
 .community small{display:block;margin-top:14px;opacity:.85;font-size:14px}
 </style>
+
+<style>
+.ask .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:820px){.ask .wrap{grid-template-columns:minmax(0,1fr)}}
+.askform{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.askform label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.askform label span{font-weight:400;color:var(--soft);font-size:13px}
+.askform input,.askform textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.askform textarea{min-height:140px;resize:vertical}
+.askform input:focus,.askform textarea:focus{outline:none;border-color:var(--red)}
+.askform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.askform .btn{background:var(--red);color:#fff;justify-self:start}
+.askform .btn[disabled]{opacity:.6;cursor:default}
+.askmsg{margin:0;font-weight:700;min-height:1.6em}
+.askmsg.ok{color:#1c8a4a}.askmsg.err{color:var(--red2)}
+</style>
+<section class="band ask" id="ask">
+  <div class="wrap">
+    <div>
+      <h2>კითხვა გაქვს?</h2>
+      <p class="lead">ვერ იპოვე პასუხი? მოგვწერე აქ. კითხვა პირდაპირ ჩვენს ადმინისტრაციას მიუვა და Discord-ზე გიპასუხებთ.</p>
+    </div>
+    <form class="askform" id="askForm" novalidate>
+      <label>შენი სახელი <span>Roblox-ის ან Discord-ის სახელი</span>
+        <input name="name" maxlength="60" required autocomplete="nickname">
+      </label>
+      <label>Discord <span>რომ გიპასუხოთ (არასავალდებულო)</span>
+        <input name="contact" maxlength="80" placeholder="მაგალითად: daizy">
+      </label>
+      <label>კითხვა
+        <textarea name="question" maxlength="1500" required></textarea>
+      </label>
+      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">გაგზავნა</button>
+      <p class="askmsg" id="askMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script>
+// კითხვის ფორმა: იგზავნება /api/ask-ზე, იქიდან Discord არხზე
+(function(){
+  const f = document.getElementById('askForm'), msg = document.getElementById('askMsg');
+  f.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    msg.className = 'askmsg';
+    if((d.name||'').trim().length < 2){ msg.textContent = 'ჩაწერე შენი სახელი.'; msg.classList.add('err'); f.name.focus(); return; }
+    if((d.question||'').trim().length < 5){ msg.textContent = 'ჩაწერე კითხვა (მინიმუმ 5 სიმბოლო).'; msg.classList.add('err'); f.question.focus(); return; }
+    const btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'იგზავნება...';
+    try{
+      const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d)});
+      const j = await r.json().catch(()=>({}));
+      if(r.ok && j.ok){ msg.textContent = 'გაიგზავნა! მალე გიპასუხებთ.'; msg.classList.add('ok'); f.reset(); }
+      else throw 0;
+    }catch(_){ msg.textContent = 'ვერ გაიგზავნა. სცადე მოგვიანებით ან მოგვწერე Discord-ზე.'; msg.classList.add('err'); }
+    btn.disabled = false;
+  });
+  f.addEventListener('input', ()=>{ if(msg.classList.contains('err')){ msg.textContent=''; msg.className='askmsg'; } });
+})();
+</script>
 <section class="band community" id="community">
   <div class="wrap">
     <h2>შემოგვიერთდი</h2>
